@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
     <title>Struttura | Bungee Acrobatics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,13 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -32,7 +39,10 @@
             color: var(--text-light);
             font-family: 'Jura', sans-serif;
             overflow-x: hidden;
-            padding-top: 100px;
+            overflow-x: clip;
+            padding-top: calc(84px + env(safe-area-inset-top, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            -webkit-font-smoothing: antialiased;
         }
 
         h1,
@@ -46,13 +56,14 @@
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            padding: 1.5rem 5%;
+            padding: calc(1rem + env(safe-area-inset-top, 0px)) 5% 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: rgba(3, 7, 18, 0.7);
+            background: rgba(3, 7, 18, 0.82);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--glass-border);
@@ -64,6 +75,7 @@
             font-weight: 700;
             letter-spacing: 0.2em;
             text-transform: uppercase;
+            z-index: 1002;
         }
 
         .logo a {
@@ -75,13 +87,58 @@
             color: var(--accent-magenta);
         }
 
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 23, 42, 0.65);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1002;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text-light);
+            transition: transform 0.3s ease, opacity 0.25s ease, background-color 0.3s ease;
+        }
+
+        .nav-toggle[aria-expanded="true"] {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            background: var(--accent-cyan);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            background: var(--accent-cyan);
+        }
+
         .nav-links {
             display: flex;
             gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.75);
             text-decoration: none;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -115,7 +172,7 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 4rem 5%;
+            padding: 3.5rem 5% 4.5rem;
         }
 
         .architectural-layout {
@@ -128,7 +185,7 @@
         .blueprint-image {
             position: relative;
             width: 100%;
-            height: 500px;
+            height: 480px;
             background: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop') center/cover;
             border-radius: 30px;
             box-shadow: 0 0 50px rgba(6, 182, 212, 0.1);
@@ -141,31 +198,31 @@
             left: 0;
             width: 100%;
             height: 100%;
-            border-radius: 30px;
+            border-radius: inherit;
             box-shadow: inset 0 0 0 1px var(--accent-cyan);
             background: radial-gradient(circle at center, transparent, rgba(3, 7, 18, 0.5));
             pointer-events: none;
         }
 
         .info-block h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2.15rem, 6vw, 3.5rem);
             font-weight: 300;
-            margin-bottom: 2rem;
-            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            line-height: 1.12;
         }
 
         .info-block p {
-            color: rgba(255, 255, 255, 0.7);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.75;
+            margin-bottom: 1.35rem;
+            font-size: clamp(0.98rem, 2.5vw, 1.1rem);
         }
 
         .tech-specs {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
             padding-top: 2rem;
             border-top: 1px solid var(--glass-border);
         }
@@ -173,7 +230,7 @@
         .spec {
             background: var(--glass-bg);
             padding: 1.5rem;
-            border-radius: 12px;
+            border-radius: 16px;
             border: 1px solid var(--glass-border);
         }
 
@@ -185,13 +242,91 @@
         }
 
         .spec p {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             margin-bottom: 0;
+            line-height: 1.6;
         }
 
         @media (max-width: 900px) {
             .architectural-layout {
                 grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .blueprint-image {
+                height: 300px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.25rem;
+                letter-spacing: 0.14em;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: calc(5rem + env(safe-area-inset-top, 0px)) 6% 2rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                background: rgba(3, 7, 18, 0.96);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border-bottom: 1px solid rgba(6, 182, 212, 0.25);
+                box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+                transform: translateY(-105%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a {
+                padding: 0.95rem 0.75rem;
+                font-size: 1rem;
+                letter-spacing: 0.14em;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .container {
+                padding: 2rem 5% 3.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tech-specs {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+
+            .blueprint-image {
+                height: 240px;
             }
         }
     </style>
@@ -201,7 +336,13 @@
 
     <nav>
         <div class="logo"><a href="index.html">Serena<span>.</span>Franceri</a></div>
-        <div class="nav-links">
+        <button class="nav-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false"
+            aria-controls="primary-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="primary-nav">
             <a href="index.html#tessuti-aerei">Tessuti Aerei</a>
             <a href="struttura.html" class="active">Struttura</a>
             <a href="protocolli.html">Protocolli</a>
@@ -235,6 +376,36 @@
         </div>
     </div>
 
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (!toggle || !navLinks) return;
+
+            function closeMenu() {
+                toggle.setAttribute('aria-expanded', 'false');
+                navLinks.classList.remove('open');
+            }
+
+            toggle.addEventListener('click', function () {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open', !expanded);
+            });
+
+            navLinks.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('nav')) closeMenu();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+        })();
+    </script>
 </body>
 
 </html>

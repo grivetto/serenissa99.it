@@ -24,6 +24,8 @@ const IGNORED_ENTRIES = new Set([
 
 async function uploadDirectoryFiltered(client, localDir, isRoot = false) {
     const entries = fs.readdirSync(localDir, { withFileTypes: true });
+    const remoteList = await client.list();
+    const remoteSizes = new Map(remoteList.filter(i => i.isFile).map(i => [i.name, i.size]));
 
     for (const entry of entries) {
         if (entry.name.startsWith(".git")) continue;
@@ -35,6 +37,11 @@ async function uploadDirectoryFiltered(client, localDir, isRoot = false) {
             await uploadDirectoryFiltered(client, fullLocalPath, false);
             await client.cdup();
         } else if (entry.isFile()) {
+            const localSize = fs.statSync(fullLocalPath).size;
+            if (localSize > 1024 * 1024 && remoteSizes.get(entry.name) === localSize) {
+                console.log(`Skipping unchanged media ${entry.name} (${localSize} bytes)`);
+                continue;
+            }
             console.log(`Uploading ${fullLocalPath} -> ${entry.name}`);
             await client.uploadFrom(fullLocalPath, entry.name);
         }

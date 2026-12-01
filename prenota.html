@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
     <title>Accesso | Bungee Acrobatics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,13 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -32,10 +39,14 @@
             color: var(--text-light);
             font-family: 'Jura', sans-serif;
             overflow-x: hidden;
-            padding-top: 100px;
+            overflow-x: clip;
+            padding-top: calc(84px + env(safe-area-inset-top, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            min-height: 100svh;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1,
@@ -49,13 +60,14 @@
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            padding: 1.5rem 5%;
+            padding: calc(1rem + env(safe-area-inset-top, 0px)) 5% 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: rgba(3, 7, 18, 0.7);
+            background: rgba(3, 7, 18, 0.82);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--glass-border);
@@ -67,6 +79,7 @@
             font-weight: 700;
             letter-spacing: 0.2em;
             text-transform: uppercase;
+            z-index: 1002;
         }
 
         .logo a {
@@ -78,13 +91,58 @@
             color: var(--accent-cyan);
         }
 
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 23, 42, 0.65);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1002;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text-light);
+            transition: transform 0.3s ease, opacity 0.25s ease, background-color 0.3s ease;
+        }
+
+        .nav-toggle[aria-expanded="true"] {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            background: var(--accent-cyan);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            background: var(--accent-cyan);
+        }
+
         .nav-links {
             display: flex;
             gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.75);
             text-decoration: none;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -120,19 +178,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 4rem 5%;
+            padding: 3rem 5%;
             position: relative;
         }
 
         /* Neon Lines Background */
         .bg-lines {
-            position: absolute;
-            width: 100%;
-            height: 100%;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
             z-index: -1;
             overflow: hidden;
             top: 0;
             left: 0;
+            pointer-events: none;
         }
 
         .bg-lines::before {
@@ -162,10 +221,10 @@
         .booking-card {
             background: var(--glass-bg);
             border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 20px;
+            border-radius: 24px;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            padding: 4rem;
+            padding: 3.5rem;
             max-width: 600px;
             width: 100%;
             box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
@@ -173,37 +232,42 @@
         }
 
         .booking-card h1 {
-            font-size: 3rem;
+            font-size: clamp(2.1rem, 6vw, 3rem);
             margin-bottom: 1rem;
             font-weight: 300;
+            line-height: 1.15;
         }
 
         .booking-card p {
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 3rem;
-            font-size: 1.1rem;
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 2.5rem;
+            font-size: clamp(0.98rem, 2.5vw, 1.1rem);
+            line-height: 1.65;
         }
 
         .btn-booking {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 1.2rem 3rem;
-            background: rgba(6, 182, 212, 0.1);
+            padding: 1.1rem 2.75rem;
+            min-height: 52px;
+            background: rgba(6, 182, 212, 0.12);
             color: var(--accent-cyan);
             border: 1px solid var(--accent-cyan);
             border-radius: 100px;
             font-family: 'Rajdhani', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             text-decoration: none;
             transition: all 0.3s ease;
             box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+            text-align: center;
         }
 
-        .btn-booking:hover {
+        .btn-booking:hover,
+        .btn-booking:active {
             background: var(--accent-cyan);
             color: var(--bg-deep);
             box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
@@ -211,20 +275,103 @@
         }
 
         .terminal-block {
-            margin-top: 3rem;
+            margin-top: 2.5rem;
             background: rgba(0, 0, 0, 0.5);
             border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            border-radius: 8px;
+            padding: 1.25rem;
+            border-radius: 12px;
             text-align: left;
-            font-family: monospace;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             color: var(--accent-cyan);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            overflow-x: auto;
+            word-break: break-word;
         }
 
-        @media (max-width: 600px) {
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.25rem;
+                letter-spacing: 0.14em;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: calc(5rem + env(safe-area-inset-top, 0px)) 6% 2rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                background: rgba(3, 7, 18, 0.96);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border-bottom: 1px solid rgba(6, 182, 212, 0.25);
+                box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+                transform: translateY(-105%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a {
+                padding: 0.95rem 0.75rem;
+                font-size: 1rem;
+                letter-spacing: 0.14em;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .booking-section {
+                padding: 2rem 5% 3rem;
+            }
+
             .booking-card {
-                padding: 2rem;
+                padding: 2rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            .booking-card p {
+                margin-bottom: 2rem;
+            }
+
+            .btn-booking {
+                width: 100%;
+                padding: 1rem 1.25rem;
+                font-size: 1.02rem;
+            }
+
+            .terminal-block {
+                margin-top: 2rem;
+                padding: 1rem;
+                font-size: 0.78rem;
             }
         }
     </style>
@@ -234,7 +381,13 @@
 
     <nav>
         <div class="logo"><a href="index.html">Serena<span>.</span>Franceri</a></div>
-        <div class="nav-links">
+        <button class="nav-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false"
+            aria-controls="primary-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="primary-nav">
             <a href="index.html#tessuti-aerei">Tessuti Aerei</a>
             <a href="struttura.html">Struttura</a>
             <a href="protocolli.html">Protocolli</a>
@@ -253,21 +406,44 @@
             <a href="#" class="btn-booking">Avvia Terminale di Prenotazione</a>
 
             <div class="terminal-block">
-                > ESTABLISHING CONNECTION...<br>
-                > SLOT DISPONIBILI: 3 [MODULO ACRO]<br>
-                > GRAVITY CORE ONLINE.<br>
+                &gt; ESTABLISHING CONNECTION...<br>
+                &gt; SLOT DISPONIBILI: 3 [MODULO ACRO]<br>
+                &gt; GRAVITY CORE ONLINE.<br>
                 <span style="opacity:0.5; animation: blink 1s infinite;">_</span>
             </div>
         </div>
     </section>
 
-    <style>
-        @keyframes blink {
-            50% {
-                opacity: 0;
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (!toggle || !navLinks) return;
+
+            function closeMenu() {
+                toggle.setAttribute('aria-expanded', 'false');
+                navLinks.classList.remove('open');
             }
-        }
-    </style>
+
+            toggle.addEventListener('click', function () {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open', !expanded);
+            });
+
+            navLinks.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('nav')) closeMenu();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+        })();
+    </script>
 </body>
 
 </html>

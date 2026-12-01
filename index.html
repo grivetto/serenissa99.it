@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
     <title>Serena Franceri | Bungee Acrobatics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,14 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -32,6 +40,8 @@
             color: var(--text-light);
             font-family: 'Jura', sans-serif;
             overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1,
@@ -108,13 +118,14 @@
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            padding: 1.5rem 5%;
+            padding: calc(1rem + env(safe-area-inset-top, 0px)) 5% 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: rgba(3, 7, 18, 0.7);
+            background: rgba(3, 7, 18, 0.82);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--glass-border);
@@ -127,19 +138,70 @@
             font-weight: 700;
             letter-spacing: 0.2em;
             text-transform: uppercase;
+            z-index: 1002;
+        }
+
+        .logo a {
+            color: var(--text-light);
+            text-decoration: none;
         }
 
         .logo span {
             color: var(--accent-cyan);
         }
 
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 23, 42, 0.65);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1002;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text-light);
+            transition: transform 0.3s ease, opacity 0.25s ease, background-color 0.3s ease;
+        }
+
+        .nav-toggle[aria-expanded="true"] {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            background: var(--accent-cyan);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            background: var(--accent-cyan);
+        }
+
         .nav-links {
             display: flex;
             gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.75);
             text-decoration: none;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -169,11 +231,12 @@
 
         /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             position: relative;
-            padding: 0 5%;
+            padding: 7rem 5% 4rem;
         }
 
         .hero-bg-video {
@@ -194,13 +257,14 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to right, rgba(3, 7, 18, 0.9) 0%, rgba(3, 7, 18, 0.4) 100%);
+            background: linear-gradient(to right, rgba(3, 7, 18, 0.92) 0%, rgba(3, 7, 18, 0.5) 100%);
             z-index: -1;
         }
 
         .hero-content {
             max-width: 800px;
-            animation: fadeIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            width: 100%;
+            animation: fadeIn 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
 
         .eyebrow {
@@ -214,7 +278,7 @@
         }
 
         .hero-title {
-            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-size: clamp(2.4rem, 6vw, 5.5rem);
             font-weight: 300;
             line-height: 1.1;
             margin-bottom: 1.5rem;
@@ -228,27 +292,32 @@
         }
 
         .hero-desc {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 2.5rem;
-            max-width: 500px;
+            font-size: clamp(0.98rem, 2.5vw, 1.1rem);
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.68);
+            margin-bottom: 2.25rem;
+            max-width: 520px;
         }
 
         .btn-glass {
             display: inline-flex;
             align-items: center;
-            gap: 1rem;
+            justify-content: center;
+            gap: 0.85rem;
             padding: 1rem 2.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-light);
             text-decoration: none;
             font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             border-radius: 100px;
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             position: relative;
             overflow: hidden;
@@ -265,9 +334,10 @@
             transition: left 0.5s;
         }
 
-        .btn-glass:hover {
+        .btn-glass:hover,
+        .btn-glass:active {
             border-color: var(--accent-cyan);
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
             transform: translateY(-2px);
         }
 
@@ -277,18 +347,19 @@
 
         /* Gravity Zero Section */
         .gravity-zero {
-            padding: 10rem 5%;
+            padding: 8rem 5%;
             position: relative;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 6rem;
+            margin-bottom: 4.5rem;
         }
 
         .section-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-size: clamp(2.1rem, 5vw, 4rem);
             font-weight: 300;
+            line-height: 1.15;
             margin-bottom: 1rem;
         }
 
@@ -297,9 +368,17 @@
             font-weight: 600;
         }
 
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.65;
+            font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+        }
+
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 2rem;
             max-width: 1200px;
             margin: 0 auto;
@@ -308,7 +387,7 @@
         .feature-card {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            padding: 3rem 2rem;
+            padding: 2.75rem 2rem;
             border-radius: 24px;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -330,7 +409,7 @@
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             border-color: rgba(6, 182, 212, 0.3);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
@@ -340,14 +419,14 @@
         }
 
         .icon-wrapper {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: rgba(6, 182, 212, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
             border: 1px solid rgba(6, 182, 212, 0.2);
         }
 
@@ -360,102 +439,28 @@
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+            font-size: 1.45rem;
+            margin-bottom: 0.85rem;
             font-weight: 500;
         }
 
         .feature-card p {
-            color: rgba(255, 255, 255, 0.6);
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.65;
             font-size: 0.95rem;
-        }
-
-        /* Discipline Info */
-        .info-panel {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            padding: 4rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            backdrop-filter: blur(30px);
-        }
-
-        .info-text h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 300;
-        }
-
-        .info-text p {
-            color: rgba(255, 255, 255, 0.7);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .tech-stats {
-            display: flex;
-            gap: 3rem;
-            margin-top: 3rem;
-            padding-top: 3rem;
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .stat h4 {
-            color: var(--accent-magenta);
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 3rem;
-            font-weight: 300;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat span {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 900px) {
-            .info-panel {
-                grid-template-columns: 1fr;
-                padding: 2rem;
-            }
-
-            .hero-title {
-                font-size: 3rem;
-            }
         }
 
         /* Aerial Silks Video Showcase */
         .aerial-section {
-            padding: 0 5% 10rem;
+            padding: 0 5% 8rem;
             position: relative;
         }
 
         .aerial-videos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 360px));
             justify-content: center;
-            gap: 2.5rem;
+            gap: 2.25rem;
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -488,7 +493,7 @@
         }
 
         .aerial-video-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             box-shadow: 0 30px 70px rgba(6, 182, 212, 0.16);
         }
 
@@ -500,6 +505,7 @@
             position: relative;
             width: 100%;
             aspect-ratio: 478 / 850;
+            max-height: 72svh;
             border-radius: 20px;
             overflow: hidden;
             background: #020617;
@@ -514,7 +520,7 @@
         }
 
         .aerial-card-meta {
-            padding: 1.25rem 0.5rem 0.5rem;
+            padding: 1.15rem 0.5rem 0.4rem;
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
@@ -524,9 +530,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.5rem;
             font-family: 'Rajdhani', sans-serif;
             font-size: 0.8rem;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--accent-cyan);
         }
@@ -537,7 +544,7 @@
         }
 
         .aerial-card-meta h3 {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 500;
             color: var(--text-light);
         }
@@ -545,20 +552,215 @@
         .aerial-card-meta p {
             font-size: 0.9rem;
             line-height: 1.55;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.62);
         }
 
-        @media (max-width: 640px) {
-            nav {
-                flex-direction: column;
-                gap: 0.85rem;
-                padding: 1rem 5%;
+        /* Discipline Info */
+        .about-section {
+            padding: 0 5% calc(6rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        .info-panel {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+
+        .info-image {
+            height: 100%;
+            min-height: 380px;
+            background: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop') center/cover;
+            border-radius: 20px;
+            filter: contrast(120%) saturate(0) sepia(100%) hue-rotate(180deg) brightness(0.8);
+        }
+
+        .info-text h2 {
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+        }
+
+        .info-text p {
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+            font-size: 0.98rem;
+        }
+
+        .tech-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2.25rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .stat h4 {
+            color: var(--accent-magenta);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3rem);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 0.45rem;
+        }
+
+        .stat span {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.55);
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet & Mobile Responsive Rules */
+        @media (max-width: 900px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.5rem;
+                gap: 2rem;
+                border-radius: 24px;
+            }
+
+            .info-image {
+                min-height: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.25rem;
+                letter-spacing: 0.14em;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
             }
 
             .nav-links {
-                gap: 1.1rem;
-                flex-wrap: wrap;
-                justify-content: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: calc(5rem + env(safe-area-inset-top, 0px)) 6% 2rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                background: rgba(3, 7, 18, 0.96);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border-bottom: 1px solid rgba(6, 182, 212, 0.25);
+                box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+                transform: translateY(-105%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a {
+                padding: 0.95rem 0.75rem;
+                font-size: 1rem;
+                letter-spacing: 0.14em;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .hero {
+                padding: calc(6rem + env(safe-area-inset-top, 0px)) 5% 3.5rem;
+                align-items: flex-end;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(to top, rgba(3, 7, 18, 0.95) 15%, rgba(3, 7, 18, 0.55) 65%, rgba(3, 7, 18, 0.75) 100%);
+            }
+
+            .eyebrow {
+                font-size: 0.8rem;
+                letter-spacing: 0.22em;
+                margin-bottom: 0.75rem;
+            }
+
+            .gravity-zero {
+                padding: 4.5rem 5%;
+            }
+
+            .section-header {
+                margin-bottom: 2.75rem;
+            }
+
+            .features-grid {
+                gap: 1.25rem;
+            }
+
+            .feature-card {
+                padding: 1.85rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            .icon-wrapper {
+                margin-bottom: 1.25rem;
+            }
+
+            .aerial-section {
+                padding: 0 5% 4.5rem;
+            }
+
+            .aerial-video-card {
+                border-radius: 22px;
+                padding: 0.85rem;
+            }
+
+            .aerial-video-frame {
+                max-height: 68svh;
+                border-radius: 16px;
+            }
+
+            .about-section {
+                padding: 0 5% calc(4.5rem + env(safe-area-inset-bottom, 0px));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-glass {
+                width: 100%;
+                padding: 1rem 1.5rem;
             }
         }
     </style>
@@ -572,9 +774,14 @@
     </div>
 
     <nav>
-        <div class="logo"><a href="index.html"
-                style="color:inherit;text-decoration:none;">Serena<span>.</span>Franceri</a></div>
-        <div class="nav-links">
+        <div class="logo"><a href="index.html">Serena<span>.</span>Franceri</a></div>
+        <button class="nav-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false"
+            aria-controls="primary-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="primary-nav">
             <a href="#tessuti-aerei">Tessuti Aerei</a>
             <a href="struttura.html">Struttura</a>
             <a href="protocolli.html">Protocolli</a>
@@ -595,7 +802,7 @@
             <h1 class="hero-title">Riscrivi le leggi della <strong>Gravità.</strong></h1>
             <p class="hero-desc">Bungee Acrobatics non è solo fitness. È ingegneria biomeccanica unita all'arte del
                 volo. Un'esperienza a basso impatto articolare e altissima resa cardiovascolare.</p>
-            <a href="#booking" class="btn-glass">
+            <a href="prenota.html" class="btn-glass">
                 Inizia Protocollo
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 12h14M12 5l7 7-7 7" />
@@ -607,7 +814,7 @@
     <section id="benefits" class="gravity-zero">
         <div class="section-header">
             <h2 class="section-title">Modulo <span>Gravity Zero</span></h2>
-            <p style="color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto; line-height: 1.6;">L'evoluzione
+            <p class="section-subtitle">L'evoluzione
                 del movimento sospeso. Progettato per massimizzare le performance riducendo al minimo lo stress fisico.
             </p>
         </div>
@@ -615,7 +822,6 @@
         <div class="features-grid">
             <div class="feature-card">
                 <div class="icon-wrapper">
-                    <!-- Heart Icon -->
                     <svg viewBox="0 0 24 24">
                         <path
                             d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
@@ -628,21 +834,19 @@
 
             <div class="feature-card">
                 <div class="icon-wrapper">
-                    <!-- Layer/Stack Icon -->
                     <svg viewBox="0 0 24 24">
                         <polygon points="12 2 2 7 12 12 22 7 12 2" />
                         <polyline points="2 17 12 22 22 17" />
                         <polyline points="2 12 12 17 22 12" />
                     </svg>
                 </div>
-                <h3>Impatto Articolare < 10%</h3>
-                        <p>Assorbimento dell'energia cinetica attraverso le fasce, eliminando il carico sulle ginocchia
-                            e garantendo un recupero muscolare immediato.</p>
+                <h3>Impatto Articolare &lt; 10%</h3>
+                <p>Assorbimento dell'energia cinetica attraverso le fasce, eliminando il carico sulle ginocchia
+                    e garantendo un recupero muscolare immediato.</p>
             </div>
 
             <div class="feature-card">
                 <div class="icon-wrapper">
-                    <!-- Activity/Pulse Icon -->
                     <svg viewBox="0 0 24 24">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
@@ -658,7 +862,7 @@
         <div class="section-header">
             <span class="eyebrow">Performance in Quota</span>
             <h2 class="section-title">Tessuti <span>Aerei</span></h2>
-            <p style="color: rgba(255,255,255,0.55); max-width: 560px; margin: 0 auto; line-height: 1.6;">
+            <p class="section-subtitle">
                 Forza verticale, sospensione ed eleganza acrobatica: l'arte dei tessuti aerei tra controllo muscolare,
                 cadute controllate e fluidità coreografica.
             </p>
@@ -685,14 +889,12 @@
         </div>
     </section>
 
-    <section id="about" style="padding: 0 5% 10rem;">
+    <section id="about" class="about-section">
         <div class="info-panel">
-            <div class="info-image"
-                style="height: 100%; min-height: 400px; background: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop') center/cover; border-radius: 20px; filter: contrast(120%) saturate(0) sepia(100%) hue-rotate(180deg) brightness(0.8);">
-            </div>
+            <div class="info-image"></div>
             <div class="info-text">
                 <h2>Il Futuro del Fitness</h2>
-                <p>Bungee Acrobatics redefine i confini della biomeccanica umana. Non è semplicemente uno sport, ma un
+                <p>Bungee Acrobatics ridefinisce i confini della biomeccanica umana. Non è semplicemente uno sport, ma un
                     protocollo di ottimizzazione fisica basato sulla resistenza dinamica elastica.</p>
                 <p>Sfidando la gravità, il corpo impara a stabilizzarsi in scenari tridimensionali impossibili a terra,
                     costruendo una forza profonda e funzionale in un ambiente fluido e protetto.</p>
@@ -711,6 +913,36 @@
         </div>
     </section>
 
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (!toggle || !navLinks) return;
+
+            function closeMenu() {
+                toggle.setAttribute('aria-expanded', 'false');
+                navLinks.classList.remove('open');
+            }
+
+            toggle.addEventListener('click', function () {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open', !expanded);
+            });
+
+            navLinks.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('nav')) closeMenu();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+        })();
+    </script>
 </body>
 
 </html>
