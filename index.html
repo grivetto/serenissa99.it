@@ -444,6 +444,123 @@
                 font-size: 3rem;
             }
         }
+
+        /* Aerial Silks Video Showcase */
+        .aerial-section {
+            padding: 0 5% 10rem;
+            position: relative;
+        }
+
+        .aerial-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+            justify-content: center;
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .aerial-video-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 1rem;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .aerial-video-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 28px;
+            padding: 1px;
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.45), rgba(217, 70, 239, 0.35), transparent 70%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.65;
+            transition: opacity 0.4s ease;
+        }
+
+        .aerial-video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 70px rgba(6, 182, 212, 0.16);
+        }
+
+        .aerial-video-card:hover::before {
+            opacity: 1;
+        }
+
+        .aerial-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 478 / 850;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #020617;
+        }
+
+        .aerial-video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #020617;
+        }
+
+        .aerial-card-meta {
+            padding: 1.25rem 0.5rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .aerial-tag-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+        }
+
+        .aerial-duration {
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        .aerial-card-meta h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .aerial-card-meta p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                flex-direction: column;
+                gap: 0.85rem;
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -458,6 +575,7 @@
         <div class="logo"><a href="index.html"
                 style="color:inherit;text-decoration:none;">Serena<span>.</span>Franceri</a></div>
         <div class="nav-links">
+            <a href="#tessuti-aerei">Tessuti Aerei</a>
             <a href="struttura.html">Struttura</a>
             <a href="protocolli.html">Protocolli</a>
             <a href="prenota.html">Accesso</a>
@@ -533,6 +651,37 @@
                 <p>L'assenza di gravità apparente instaura nuovi pathway neurali, migliorando propriocezione e riflessi
                     spaziali.</p>
             </div>
+        </div>
+    </section>
+
+    <section id="tessuti-aerei" class="aerial-section">
+        <div class="section-header">
+            <span class="eyebrow">Performance in Quota</span>
+            <h2 class="section-title">Tessuti <span>Aerei</span></h2>
+            <p style="color: rgba(255,255,255,0.55); max-width: 560px; margin: 0 auto; line-height: 1.6;">
+                Forza verticale, sospensione ed eleganza acrobatica: l'arte dei tessuti aerei tra controllo muscolare,
+                cadute controllate e fluidità coreografica.
+            </p>
+        </div>
+
+        <div class="aerial-videos-grid">
+            <article class="aerial-video-card">
+                <div class="aerial-video-frame">
+                    <video controls playsinline preload="metadata" poster="video1-poster.jpg">
+                        <source src="video1.mp4" type="video/mp4">
+                        Il tuo browser non supporta la riproduzione video HTML5.
+                    </video>
+                </div>
+                <div class="aerial-card-meta">
+                    <div class="aerial-tag-row">
+                        <span>Video 01 • Tessuti Aerei</span>
+                        <span class="aerial-duration">00:57</span>
+                    </div>
+                    <h3>Sequenza Acrobatica Verticale</h3>
+                    <p>Salita, figure sospese ed evoluzioni dinamiche sui tessuti aerei in sala attrezzata.</p>
+                </div>
+            </article>
+            <!-- Aggiungi qui nuove card <article class="aerial-video-card"> per video2.mp4, video3.mp4, ecc. -->
         </div>
     </section>
 

@@ -93,7 +93,7 @@ async function deploySite() {
         process.exit(1);
     }
 
-    const client = new ftp.Client(30000);
+    const client = new ftp.Client(60000);
     client.ftp.verbose = false;
 
     try {

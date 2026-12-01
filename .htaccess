@@ -1,4 +1,5 @@
 DirectoryIndex index.html index.htm index.php
+AddType video/mp4 .mp4
 
 <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate" "expr=%{CONTENT_TYPE} =~ m#^text/html#"
