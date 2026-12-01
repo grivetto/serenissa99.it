@@ -5,7 +5,12 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - 'README.md'
   workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 concurrency:
   group: ftp-deploy-serenissima99
@@ -22,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Installa dipendenze
