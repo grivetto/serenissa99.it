@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+https-github.com-grivetto-serenissa99.it/
+.DS_Store
+Thumbs.db

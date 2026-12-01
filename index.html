@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serena Franceri | Bungee Acrobatics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --accent-cyan: #06b6d4;
+            --accent-magenta: #d946ef;
+            --text-light: #f8fafc;
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Jura', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .heading-font {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        ::selection {
+            background: rgba(6, 182, 212, 0.3);
+            color: var(--text-light);
+        }
+
+        /* Abstract Neon Lines (Elastic Cords Simulation) */
+        .neon-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            height: 1px;
+            width: 150vw;
+            opacity: 0.3;
+            filter: drop-shadow(0 0 10px var(--accent-cyan));
+            animation: lineFlow 10s infinite linear;
+        }
+
+        .line-1 {
+            top: 20%;
+            left: -20%;
+            transform: rotate(-15deg);
+        }
+
+        .line-2 {
+            top: 60%;
+            left: -20%;
+            transform: rotate(25deg);
+            background: linear-gradient(90deg, transparent, var(--accent-magenta), transparent);
+            filter: drop-shadow(0 0 10px var(--accent-magenta));
+            animation-duration: 15s;
+            animation-direction: reverse;
+        }
+
+        .line-3 {
+            top: 80%;
+            left: -10%;
+            transform: rotate(-5deg);
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            animation-duration: 8s;
+            opacity: 0.15;
+        }
+
+        @keyframes lineFlow {
+            0% {
+                background-position: -100vw 0;
+            }
+
+            100% {
+                background-position: 200vw 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 5%;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.4;
+            mix-blend-mode: luminosity;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(3, 7, 18, 0.9) 0%, rgba(3, 7, 18, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .eyebrow {
+            color: var(--accent-cyan);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title strong {
+            font-weight: 700;
+            background: linear-gradient(to right, var(--text-light), rgba(255, 255, 255, 0.5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glass:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-glass:hover::before {
+            left: 100%;
+        }
+
+        /* Gravity Zero Section */
+        .gravity-zero {
+            padding: 10rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--accent-magenta);
+            font-weight: 600;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-cyan);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Discipline Info */
+        .info-panel {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            backdrop-filter: blur(30px);
+        }
+
+        .info-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .info-text p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .stat h4 {
+            color: var(--accent-magenta);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="neon-lines">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="line line-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="index.html"
+                style="color:inherit;text-decoration:none;">Serena<span>.</span>Franceri</a></div>
+        <div class="nav-links">
+            <a href="struttura.html">Struttura</a>
+            <a href="protocolli.html">Protocolli</a>
+            <a href="prenota.html">Accesso</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <!-- Stock Video Placeholder (Slow Motion Acrobatics) -->
+        <video class="hero-bg-video" autoplay loop muted playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-doing-pull-ups-in-a-gym-43093-large.mp4"
+                type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="eyebrow">Acrobatica Avanzata</span>
+            <h1 class="hero-title">Riscrivi le leggi della <strong>Gravità.</strong></h1>
+            <p class="hero-desc">Bungee Acrobatics non è solo fitness. È ingegneria biomeccanica unita all'arte del
+                volo. Un'esperienza a basso impatto articolare e altissima resa cardiovascolare.</p>
+            <a href="#booking" class="btn-glass">
+                Inizia Protocollo
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <section id="benefits" class="gravity-zero">
+        <div class="section-header">
+            <h2 class="section-title">Modulo <span>Gravity Zero</span></h2>
+            <p style="color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto; line-height: 1.6;">L'evoluzione
+                del movimento sospeso. Progettato per massimizzare le performance riducendo al minimo lo stress fisico.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-wrapper">
+                    <!-- Heart Icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                </div>
+                <h3>Efficienza Cardio Core</h3>
+                <p>La trazione elastica triplica l'impegno del core, accelerando il metabolismo aerobico con una
+                    precisione chirurgica.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-wrapper">
+                    <!-- Layer/Stack Icon -->
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                </div>
+                <h3>Impatto Articolare < 10%</h3>
+                        <p>Assorbimento dell'energia cinetica attraverso le fasce, eliminando il carico sulle ginocchia
+                            e garantendo un recupero muscolare immediato.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-wrapper">
+                    <!-- Activity/Pulse Icon -->
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <h3>Neuro-Stimolazione</h3>
+                <p>L'assenza di gravità apparente instaura nuovi pathway neurali, migliorando propriocezione e riflessi
+                    spaziali.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding: 0 5% 10rem;">
+        <div class="info-panel">
+            <div class="info-image"
+                style="height: 100%; min-height: 400px; background: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop') center/cover; border-radius: 20px; filter: contrast(120%) saturate(0) sepia(100%) hue-rotate(180deg) brightness(0.8);">
+            </div>
+            <div class="info-text">
+                <h2>Il Futuro del Fitness</h2>
+                <p>Bungee Acrobatics redefine i confini della biomeccanica umana. Non è semplicemente uno sport, ma un
+                    protocollo di ottimizzazione fisica basato sulla resistenza dinamica elastica.</p>
+                <p>Sfidando la gravità, il corpo impara a stabilizzarsi in scenari tridimensionali impossibili a terra,
+                    costruendo una forza profonda e funzionale in un ambiente fluido e protetto.</p>
+
+                <div class="tech-stats">
+                    <div class="stat">
+                        <h4>360°</h4>
+                        <span>Propriocezione</span>
+                    </div>
+                    <div class="stat">
+                        <h4>-80%</h4>
+                        <span>Carico Spinale</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

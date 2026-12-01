@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolli | Bungee Acrobatics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --accent-cyan: #06b6d4;
+            --accent-magenta: #d946ef;
+            --text-light: #f8fafc;
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Jura', sans-serif;
+            overflow-x: hidden;
+            padding-top: 100px;
+            background-image: radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(217, 70, 239, 0.15), transparent 25%);
+        }
+
+        h1,
+        h2,
+        h3,
+        .heading-font {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .logo a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Protocolli Specific */
+        .page-header {
+            text-align: center;
+            padding: 5rem 5% 2rem;
+        }
+
+        .page-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .page-title span {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .protocols-grid {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .protocol-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .protocol-card:hover {
+            transform: scale(1.02);
+            border-color: rgba(217, 70, 239, 0.3);
+        }
+
+        .protocol-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 250px;
+            filter: grayscale(80%) contrast(1.2);
+            transition: filter 0.4s ease;
+        }
+
+        .protocol-card:hover .protocol-image {
+            filter: grayscale(0%) contrast(1.1);
+        }
+
+        .protocol-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .protocol-id {
+            color: var(--accent-magenta);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .protocol-name {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .protocol-desc {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .protocol-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo"><a href="index.html">Serena<span>.</span>Franceri</a></div>
+        <div class="nav-links">
+            <a href="struttura.html">Struttura</a>
+            <a href="protocolli.html" class="active">Protocolli</a>
+            <a href="prenota.html">Accesso</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">Protocolli <span>Dinamici</span></h1>
+        <p style="color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+            I macro-cicli di allenamento Bungee Acrobatics sono strutturati per accompagnarti dalla prima sospensione
+            fino al controllo aereo totale.
+        </p>
+    </div>
+
+    <div class="protocols-grid">
+        <div class="protocol-card">
+            <img class="protocol-image"
+                src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop"
+                alt="Foundation">
+            <div class="protocol-content">
+                <span class="protocol-id">FND-01</span>
+                <h2 class="protocol-name">Foundation Gravity</h2>
+                <p class="protocol-desc">Il primo strato di codifica. Impariamo a conoscere l'elastico, i punti di
+                    attrazione e a spostare il baricentro nello spazio alterato. Dedicato a chi approccia per la prima
+                    volta.</p>
+                <div class="tags">
+                    <span class="tag">Principiante</span>
+                    <span class="tag">Posturale</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="protocol-card">
+            <img class="protocol-image"
+                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop"
+                alt="Acro">
+            <div class="protocol-content">
+                <span class="protocol-id">ACR-02</span>
+                <h2 class="protocol-name">Acro Dynamics</h2>
+                <p class="protocol-desc">Integrazione di movimenti esplosivi: salti assistiti, inversioni, rotazioni a
+                    360 gradi. Il lavoro cardio e core aumenta di intensità spingendo il corpo in assenza di forza G.
+                </p>
+                <div class="tags">
+                    <span class="tag">Intermedio</span>
+                    <span class="tag">Cardio-HIIT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="protocol-card">
+            <img class="protocol-image"
+                src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2069&auto=format&fit=crop"
+                alt="Elite">
+            <div class="protocol-content">
+                <span class="protocol-id">ELT-03</span>
+                <h2 class="protocol-name">Zero-G Elite</h2>
+                <p class="protocol-desc">La massima espressione del Bungee Acrobatics. Coreografie aeree complesse,
+                    transizioni rapide e lavoro muscolare massimizzato tramite l'inerzia vettoriale dell'elastico.</p>
+                <div class="tags">
+                    <span class="tag">Avanzato</span>
+                    <span class="tag">Forza Pura</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "serenissima99",
+  "version": "1.0.0",
+  "description": "Sito web Serena Franceri | Bungee Acrobatics (serenissima99.it)",
+  "main": "upload.js",
+  "scripts": {
+    "deploy": "node upload.js",
+    "ftp:list": "node connect.js"
+  },
+  "private": true,
+  "dependencies": {
+    "basic-ftp": "^5.1.0"
+  }
+}
