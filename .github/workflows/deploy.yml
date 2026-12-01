@@ -33,10 +33,33 @@ jobs:
       - name: Installa dipendenze
         run: npm ci
 
-      - name: Pubblica sito via FTPS su Aruba
+      - name: Pubblica sito via FTPS su Aruba e svuota cache
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_REMOTE_DIR: /www.serenissima99.it
         run: npm run deploy
+
+      - name: Verifica sito live e genera riepilogo
+        run: |
+          {
+            echo "## 🚀 Sito pubblicato con successo!"
+            echo ""
+            echo "- **Commit:** \`${GITHUB_SHA::7}\`"
+            echo "- **Dominio:** [https://www.serenissima99.it](https://www.serenissima99.it)"
+            echo ""
+            echo "| Pagina | Stato HTTP |"
+            echo "| :--- | :--- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for page in "/" "/struttura.html" "/protocolli.html" "/prenota.html"; do
+            url="https://www.serenissima99.it${page}"
+            status=$(curl -sL -o /dev/null -w "%{http_code}" "$url")
+            echo "Verifica $url -> HTTP $status"
+            if [ "$status" != "200" ]; then
+              echo "::error::La pagina $url ha risposto con HTTP $status"
+              exit 1
+            fi
+            echo "| [$url]($url) | ✅ \`$status OK\` |" >> "$GITHUB_STEP_SUMMARY"
+          done
