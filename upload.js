@@ -46,33 +46,38 @@ async function purgeArubaCache(client) {
     const tempFile = `_purge_${token}.php`;
     const phpCode = `<?php
 header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Content-Type: text/plain");
+$paths = ["/", "/index.html", "/struttura.html", "/protocolli.html", "/prenota.html"];
 foreach (["www.serenissima99.it", "serenissima99.it"] as $h) {
-    $ctx = stream_context_create([
-        "http" => [
-            "method" => "GET",
-            "header" => "Host: " . $h . "\\r\\nConnection: close\\r\\n",
-            "timeout" => 5,
-            "ignore_errors" => true
-        ]
-    ]);
-    @file_get_contents("http://127.0.0.1:8889/purge/", false, $ctx);
+    foreach ($paths as $p) {
+        $ch = curl_init("http://127.0.0.1:8889/purge" . $p);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => ["Host: " . $h],
+            CURLOPT_TIMEOUT => 5
+        ]);
+        curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        echo "$h$p:$code\\n";
+    }
 }
-echo "OK";
 `;
     try {
         await client.uploadFrom(Readable.from([phpCode]), tempFile);
-        await new Promise((resolve) => {
-            const req = https.get(`https://www.serenissima99.it/${tempFile}`, { timeout: 8000 }, (res) => {
-                res.resume();
-                res.on("end", resolve);
+        const body = await new Promise((resolve) => {
+            const req = https.get(`https://www.serenissima99.it/${tempFile}`, { timeout: 10000 }, (res) => {
+                let data = "";
+                res.on("data", chunk => { data += chunk; });
+                res.on("end", () => resolve(data));
             });
-            req.on("error", () => resolve());
+            req.on("error", () => resolve(""));
             req.on("timeout", () => {
                 req.destroy();
-                resolve();
+                resolve("");
             });
         });
-        console.log("Cache Aruba HiSpeedCache aggiornata.");
+        console.log("Cache Aruba HiSpeedCache svuotata:\n" + body.trim());
     } catch (err) {
         console.warn("Avviso svuotamento cache Aruba:", err.message);
     } finally {
